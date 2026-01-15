@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+  <!-- ICONOS -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- ESTILOS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- GRÁFICOS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="manifest" href="manifest.json">
+   <meta name="theme-color" content="#0a2a43">
+
+</head>
+
+<body>
+
+<<header class="header-banco">
+  <div class="header-contenido">
+    <i class="fa-solid fa-building-columns"></i>
+    <div>
+      <h1>Presupuesto Personal</h1>
+      <p>Control financiero inteligente</p>
+    </div>
+  </div>
+</header>
+
+<!-- TARJETAS RESUMEN -->
+<section class="resumen">
+
+  <div class="tarjeta ingreso">
+    <i class="fa-solid fa-arrow-up"></i>
+    <div>
+      <span>Ingresos</span>
+      <h2 id="totalIngresos">Q 0.00</h2>
+    </div>
+  </div>
+
+  <div class="tarjeta gasto">
+    <i class="fa-solid fa-arrow-down"></i>
+    <div>
+      <span>Gastos</span>
+      <h2 id="totalGastos">Q 0.00</h2>
+    </div>
+  </div>
+
+  <div class="tarjeta ahorro">
+    <i class="fa-solid fa-piggy-bank"></i>
+    <div>
+      <span>Ahorro</span>
+      <h2 id="totalAhorro">Q 0.00</h2>
+    </div>
+  </div>
+
+  <div class="tarjeta deuda">
+    <i class="fa-solid fa-credit-card"></i>
+    <div>
+      <span>Deuda</span>
+      <h2 id="totalDeuda">Q 0.00</h2>
+    </div>
+  </div>
+
+</section>
+
+<main class="container">
+
+  <section class="grid">
+
+    <!-- INGRESOS / GASTOS -->
+    <div class="card">
+      <h3><i class="fa-solid fa-pen"></i> Registro financiero</h3>
+
+      <label>Tipo</label>
+      <select id="tipo">
+        <option value="ingreso">Ingreso</option>
+        <option value="gasto">Gasto</option>
+      </select>
+
+      <label>Monto</label>
+      <input type="number" id="monto">
+
+      <label>Fecha</label>
+      <input type="date" id="fecha">
+
+      <label>Descripción</label>
+      <input type="text" id="descripcion">
+
+      <label>% Ahorro (solo ingreso)</label>
+      <input type="number" id="ahorroPorcentaje">
+
+      <button id="btnGuardar">Guardar</button>
+    </div>
+
+    <!-- DEUDA -->
+    <div class="card">
+      <h3><i class="fa-solid fa-credit-card"></i> Control de deuda</h3>
+
+      <label>Descripción de la deuda</label>
+      <input type="text" id="deudaDesc">
+
+      <label>Monto total de la deuda</label>
+      <input type="number" id="deudaTotal">
+
+      <label>Saldo pendiente</label>
+      <input type="text" id="deudaSaldo" disabled>
+
+      <hr>
+
+      <label>Monto del pago</label>
+      <input type="number" id="deudaMonto">
+
+      <label>Fecha del pago</label>
+      <input type="date" id="deudaFecha">
+
+      <button id="btnGuardarDeuda" class="verde">Guardar deuda</button>
+      <button id="btnPagarDeuda">Registrar pago</button>
+    </div>
+
+  </section>
+
+  <!-- BARRA SUPERIOR DE FILTRO -->
+<section class="barra-filtro">
+  <div class="barra-titulo">
+    <i class="fa-solid fa-filter"></i>
+    <span>Buscar movimientos</span>
+  </div>
+
+  <div class="barra-controles">
+    <input type="date" id="filtroInicio">
+    <input type="date" id="filtroFin">
+
+    <button id="btnBuscar">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      Buscar
+    </button>
+
+    <button id="btnExportar" class="verde">
+      <i class="fa-solid fa-file-excel"></i>
+      Excel
+    </button>
+  </div>
+</section>
+
+  <!-- TABLA -->
+  <section class="zona-registros-graficos"></section>
+  <section class="card">
+    <h3><i class="fa-solid fa-list"></i> Registros</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Tipo</th>
+          <th>Descripción</th>
+          <th>Monto</th>
+          <th>Ahorro</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tabla"></tbody>
+    </table>
+
+    <button id="btnBorrarTodo" class="rojo">Borrar todo</button>
+  </section>
+
+  <!-- GRÁFICOS -->
+  <section class="grid-form">
+    <div class="card">
+      <h3>Ingresos vs Gastos</h3>
+      <canvas id="graficoFinanzas"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>Ahorro vs Deuda</h3>
+      <canvas id="graficoAhorro"></canvas>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js")
+    .then(() => console.log("Service Worker registrado"))
+    .catch(err => console.error("Error SW:", err));
+}
+</script>
+
+</body>
+</html>

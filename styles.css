@@ -1,0 +1,401 @@
+/* ================= RESET ================= */
+* {
+  box-sizing: border-box;
+}
+
+/* ================= BODY ================= */
+body {
+  margin: 0;
+  background: #eef1f7;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #2c2c2c;
+}
+
+/* ================= CONTENEDOR ================= */
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 16px;
+}
+
+/* ================= TÍTULO ================= */
+.titulo {
+  text-align: center;
+  margin-bottom: 18px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1a237e;
+  letter-spacing: 0.4px;
+}
+
+/* ================= TARJETAS ================= */
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+}
+
+/* ================= RESUMEN ================= */
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.resumen .card {
+  padding: 14px;
+  border-left: 6px solid #1a237e;
+}
+
+.resumen h4 {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+.resumen span {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* ================= FORMULARIOS ================= */
+.grid-form {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 768px) {
+  .grid-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= INPUTS ================= */
+input,
+select {
+  width: 100%;
+  padding: 9px 10px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  background: #f9fafb;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #1a237e;
+  background: #ffffff;
+}
+
+/* ================= BOTONES ================= */
+button {
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: none;
+  background: #1a237e;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  background: #0d47a1;
+  transform: translateY(-2px);
+}
+
+button.verde {
+  background: #2e7d32;
+}
+
+button.verde:hover {
+  background: #1b5e20;
+}
+
+/* ================= TABLA ================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+th, td {
+  padding: 9px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+  background: #f3f4f6;
+  color: #1a237e;
+  font-weight: 600;
+}
+
+tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* ================= GRÁFICOS ================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+canvas {
+  width: 100% !important;
+  height: 240px !important;
+}
+
+
+/* ================= TÍTULOS INTERNOS ================= */
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #1a237e;
+  font-weight: 600;
+}
+
+/* ================= ESPACIADO ================= */
+section {
+  margin-bottom: 16px;
+}
+
+/* ================= DASHBOARD RESUMEN ================= */
+.resumen-dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* TARJETA BASE */
+.tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+}
+
+/* ICONO */
+.tarjeta i {
+  font-size: 32px;
+  opacity: 0.9;
+}
+
+/* TEXTO */
+.tarjeta span {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.tarjeta h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* COLORES POR TIPO */
+.tarjeta.ingreso {
+  background: linear-gradient(135deg, #2e7d32, #66bb6a);
+}
+
+.tarjeta.gasto {
+  background: linear-gradient(135deg, #c62828, #ef5350);
+}
+
+.tarjeta.ahorro {
+  background: linear-gradient(135deg, #1565c0, #42a5f5);
+}
+
+.tarjeta.deuda {
+  background: linear-gradient(135deg, #ef6c00, #ffb74d);
+}
+
+/* ================= HEADER BANCARIO ================= */
+.header-banco {
+  background: linear-gradient(135deg, #1a237e, #3949ab);
+  color: white;
+  padding: 18px 22px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  margin-bottom: 18px;
+}
+
+.header-contenido {
+  max-width: 1150px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-contenido i {
+  font-size: 38px;
+  opacity: 0.9;
+}
+
+.header-contenido h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.header-contenido p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* ================= BARRA DE FILTRO PROFESIONAL ================= */
+.barra-filtro {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+/* TÍTULO */
+.barra-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a237e;
+  white-space: nowrap;
+}
+
+.barra-titulo i {
+  font-size: 15px;
+}
+
+/* CONTROLES */
+.barra-controles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+/* INPUTS FECHA */
+.barra-controles input[type="date"] {
+  max-width: 140px;
+  padding: 7px 8px;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* BOTONES */
+.barra-controles button {
+  padding: 7px 12px;
+  font-size: 13px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .barra-filtro {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .barra-controles {
+    justify-content: space-between;
+  }
+}
+
+/* ================= REGISTROS + GRÁFICOS EN LÍNEA ================= */
+.zona-registros-graficos {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* Gráficos uno debajo del otro */
+.graficos-lado {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* Tamaño controlado de gráficos */
+canvas {
+  max-height: 200px !important;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .zona-registros-graficos {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.card canvas {
+  width: 100% !important;
+  height: 260px !important;
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  text-align: center;
+  color: #333;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card canvas {
+    height: 240px !important;
+  }
+}
+
+.grid canvas {
+  width: 100% !important;
+  height: 350px !important; /* puedes ajustar a 380 o 400 si quieres más grandes */
+}
